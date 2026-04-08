@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 21st Birthday Shivaly</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe4ec, #fff7d6, #e6f7ff);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      z-index: 1000;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #ff4f87;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      background: #ffd6e5;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px 40px;
+    }
+
+    .card {
+      max-width: 850px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 28px;
+      padding: 40px 28px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.10);
+      backdrop-filter: blur(8px);
+      animation: floatUp 1s ease, cardDrift 5s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      color: #ff4f87;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: #7a4dff;
+      margin-bottom: 18px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    .big {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #444;
+    }
+
+    .funny {
+      font-size: 1.4rem;
+      color: #ff7a00;
+      font-weight: 700;
+      margin: 16px 0;
+    }
+
+    .emoji {
+      font-size: 2rem;
+      margin: 10px;
+      display: inline-block;
+      animation: bounce 1.5s infinite;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 24px;
+      background: linear-gradient(90deg, #ff4f87, #7a4dff);
+      color: white;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(122, 77, 255, 0.25);
+      transition: transform 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.06);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .mini-box {
+      background: linear-gradient(180deg, #fff, #fff4fa);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .balloon {
+      position: fixed;
+      bottom: -120px;
+      width: 60px;
+      height: 80px;
+      border-radius: 50% 50% 45% 45%;
+      opacity: 0.8;
+      animation: rise 12s linear infinite, sway 4s ease-in-out infinite;
+      z-index: 0;
+      filter: drop-shadow(0 10px 12px rgba(0,0,0,0.08));
+    }
+
+    .balloon::before {
+      content: "✨";
+      position: absolute;
+      top: -26px;
+      left: 18px;
+      font-size: 1.1rem;
+      animation: twinkle 2s ease-in-out infinite;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 60px;
+      background: #888;
+      left: 50%;
+      top: 75px;
+    }
+
+    .b1 { left: 8%; background: #ff7aa2; animation-delay: 0s; }
+    .b2 { left: 22%; background: #ffd166; animation-delay: 3s; }
+    .b3 { left: 45%; background: #7bdff2; animation-delay: 6s; }
+    .b4 { left: 70%; background: #b2f7ef; animation-delay: 2s; }
+    .b5 { left: 88%; background: #cdb4db; animation-delay: 8s; }
+
+    @keyframes rise {
+      0% { transform: translateY(0) translateX(0); }
+      100% { transform: translateY(-130vh) translateX(20px); }
+    }
+
+    @keyframes sway {
+      0%, 100% { margin-left: 0; }
+      50% { margin-left: 14px; }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.5; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    @keyframes cardDrift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes floatUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 28px 18px;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="balloon b1"></div>
+  <div class="balloon b2"></div>
+  <div class="balloon b3"></div>
+  <div class="balloon b4"></div>
+  <div class="balloon b5"></div>
+
+  <nav class="navbar">
+    <a href="#page1">Home</a>
+    <a href="#page2">Birthday Wish</a>
+    <a href="#page3">21??</a>
+    <a href="#page4">Why You’re Special</a>
+    <a href="#page5">Final Surprise</a>
+  </nav>
+
+  <section class="page" id="page1">
+    <div class="card">
+      <div class="emoji">🎂</div>
+      <div class="emoji">✨</div>
+      <h1>Happy Birthday Shivaly!</h1>
+      <p class="big">Woooww… 21 years now??</p>
+      <p class="funny">Senior citizen alert activated 🚨👵</p>
+      <p>But jokes aside, today is all about celebrating you, your beautiful heart, your amazing presence, and all the happiness you bring into people’s lives.</p>
+      <p>You deserve love, peace, laughter, blessings, cake, gifts, and extra attention today because yes… this is your day.</p>
+      <a class="btn" href="#page2">Open Your Birthday Surprise</a>
+    </div>
+  </section>
+
+  <section class="page" id="page2">
+    <div class="card">
+      <h2>A Little Message for You 💖</h2>
+      <p>Happy birthday Shivaly. I just want to say that I’m really lucky to have you. You are such a precious person, and your presence makes everything feel lighter, warmer, and more fun.</p>
+      <p>Thank you for being you — for your kindness, your smile, your vibe, your madness, and the way you make moments feel special without even trying.</p>
+      <p>I hope this year brings you everything your heart has been quietly wishing for. More happiness, more growth, more success, more confidence, and so many beautiful memories.</p>
+      <p>You truly deserve the best things in life, and I hope 21 treats you like the queen you are.</p>
+      <a class="btn" href="#page3">Continue</a>
+    </div>
+  </section>
+
+  <section class="page" id="page3">
+    <div class="card">
+      <h2>Waittt… 21 years old?? 😂</h2>
+      <p>Shivaly, be honest… how does it feel entering the senior citizen department?</p>
+      <p>At this point, should I start saying things like:</p>
+      <div class="grid">
+        <div class="mini-box">
+          <p><strong>“Careful with your knees.”</strong></p>
+        </div>
+        <div class="mini-box">
+          <p><strong>“Do you need back support?”</strong></p>
+        </div>
+        <div class="mini-box">
+          <p><strong>“Should I bring your walking stick?”</strong></p>
+        </div>
+        <div class="mini-box">
+          <p><strong>“Aunty ji, cake or porridge?”</strong></p>
+        </div>
+      </div>
+      <p class="funny">21 looks suspiciously old on you 😌</p>
+      <p>Still, no matter how much I tease you, you’ll always be iconic, dramatic, lovable, and unforgettable.</p>
+      <a class="btn" href="#page4">One More Page</a>
+    </div>
+  </section>
+
+  <section class="page" id="page4">
+    <div class="card">
+      <h2>Why You’re So Special 🌸</h2>
+      <div class="grid">
+        <div class="mini-box">
+          <p><strong>Your heart</strong></p>
+          <p>You have such a lovely and genuine heart that makes people feel comfortable and cared for.</p>
+        </div>
+        <div class="mini-box">
+          <p><strong>Your energy</strong></p>
+          <p>You bring fun, chaos, laughter, and warmth in the best way possible.</p>
+        </div>
+        <div class="mini-box">
+          <p><strong>Your presence</strong></p>
+          <p>Even simple moments feel better when you are there.</p>
+        </div>
+        <div class="mini-box">
+          <p><strong>Your soul</strong></p>
+          <p>You deserve every beautiful thing because you are genuinely such a beautiful soul.</p>
+        </div>
+      </div>
+      <p class="footer-note">Never forget how valuable, loved, and appreciated you are.</p>
+      <a class="btn" href="#page5">Final Page</a>
+    </div>
+  </section>
+
+  <section class="page" id="page5">
+    <div class="card">
+      <h2>Final Birthday Hug From Me 🎁</h2>
+      <p>Happy 21st birthday once again, Shivaly.</p>
+      <p>I hope your day is full of genuine smiles, loud laughter, nice surprises, delicious food, cute pictures, and memories that stay with you for a long time.</p>
+      <p>May this new age open doors for happiness, success, peace, and everything good you deserve.</p>
+      <p class="big">Stay blessed, stay pretty, stay amazing… and please try not to become too much of a senior citizen now. 😭</p>
+      <p class="funny">Officially 21. Mentally still drama queen. Perfect balance.</p>
+      <div class="emoji">💐</div>
+      <div class="emoji">🥳</div>
+      <p style="margin-top: 16px;"><strong>Made with love for Shivaly.</strong></p>
+    </div>
+  </section>
+</body>
+</html>
